@@ -9,15 +9,11 @@ const userSchema = new mongoose.Schema(
       trim: true,
       minlength: [2, "Le nom d'utilisateur doit contenir au moins 2 caractères"],
     },
-    password: {
-      type: String,
-      required: [true, "Le mot de passe est obligatoire"],
-      minlength: [4, "Le mot de passe doit contenir au moins 4 caractères"],
-    },
+    // `passwordSalt` absent identifie les anciens comptes à migrer à leur prochain login.
+    password: { type: String, required: true, select: false },
+    passwordSalt: { type: String, select: false },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("User", userSchema);

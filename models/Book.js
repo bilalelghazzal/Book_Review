@@ -2,6 +2,12 @@ const mongoose = require("mongoose");
 
 const bookSchema = new mongoose.Schema(
   {
+    ownerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true,
+    },
     title: {
       type: String,
       required: [true, "Le titre est obligatoire"],

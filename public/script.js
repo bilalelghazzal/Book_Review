@@ -4,10 +4,6 @@
 // =====================================
 
 // Si pas connecté, rediriger vers login
-if (!localStorage.getItem("username")) {
-    window.location.href = "/login";
-}
-
 const API_URL = "/api/books";
 
 // Récupération des éléments HTML
@@ -35,6 +31,14 @@ const totalBooks = document.getElementById("totalBooks");
 const toRead = document.getElementById("toRead");
 const reading = document.getElementById("reading");
 const finished = document.getElementById("finished");
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+    try {
+        await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+        window.location.href = "/login";
+    }
+});
 
 // =====================================
 // STOCKAGE DES LIVRES
@@ -461,6 +465,16 @@ sortInput.addEventListener("change", renderBooks);
 
 // Charger les livres depuis MongoDB au démarrage
 (async function init() {
+    try {
+        const session = await fetch("/api/auth/me");
+        if (!session.ok) {
+            window.location.href = "/login";
+            return;
+        }
+    } catch (error) {
+        window.location.href = "/login";
+        return;
+    }
     await loadBooks();
     renderBooks();
 })();

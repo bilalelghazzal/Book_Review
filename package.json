@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "description": "Mon Carnet de Lecture - Application de suivi de lectures",
   "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env server.js"
   },
   "dependencies": {
-    "cors": "^2.8.5",
     "express": "^4.21.0",
     "mongoose": "^8.8.0"
   }
